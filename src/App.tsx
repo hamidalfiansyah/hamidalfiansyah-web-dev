@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import profileImg from './assets/profile.jpg';
+import { Reveal } from './components/Reveal';
 
 // Centralized Configuration
 const CONFIG = {
@@ -405,48 +406,55 @@ export default function App() {
             <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
               {/* Left Column: Hero Copy & Actions */}
               <div className="lg:col-span-7">
-                {/* Availability Badge */}
+                <Reveal animateOnMount delay={100}>
+                  <h1 className="text-3xl font-semibold tracking-tight text-zinc-50 sm:text-5xl sm:leading-[1.12]">
+                    I'm Hamid Alfiansyah,
+                    <p>a web developer.</p>
+                  </h1>
+                </Reveal>
 
-                <h1 className="text-3xl font-semibold tracking-tight text-zinc-50 sm:text-5xl sm:leading-[1.12]">
-                  I'm Hamid Alfiansyah,
-                  <p>a web developer.</p>
-                </h1>
-
-                <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-                  I help build professional websites, ranging from company profiles,
-                  chatbots/customer service, wedding invitations and online stores.
-                </p>
+                <Reveal animateOnMount delay={200}>
+                  <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+                    I help build professional websites, ranging from company profiles,
+                    chatbots/customer service, wedding invitations and online stores.
+                  </p>
+                </Reveal>
 
                 {/* CTA Buttons */}
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <a
-                    href="#portofolio"
-                    onMouseMove={handleSpotlightMove}
-                    className="btn-interactive btn-spotlight group inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm font-medium text-zinc-100 hover:border-zinc-500"
-                  >
-                    <span>Lihat Project Saya</span>
-                    <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-100" />
-                  </a>
-                </div>
+                <Reveal animateOnMount delay={300}>
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <a
+                      href="#portofolio"
+                      onMouseMove={handleSpotlightMove}
+                      className="btn-interactive btn-spotlight group inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm font-medium text-zinc-100 hover:border-zinc-500"
+                    >
+                      <span>Lihat Project Saya</span>
+                      <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-100" />
+                    </a>
+                  </div>
+                </Reveal>
 
                 {/* Tech Stack Strip */}
-                <div className="mt-10 border-t border-zinc-800/80 pt-6">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {TECH_STACK.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md border border-zinc-800 bg-zinc-900/60 px-2.5 py-1 font-mono text-xs text-zinc-400"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                <Reveal animateOnMount delay={400}>
+                  <div className="mt-10 border-t border-zinc-800/80 pt-6">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {TECH_STACK.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-md border border-zinc-800 bg-zinc-900/60 px-2.5 py-1 font-mono text-xs text-zinc-400"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                </Reveal>
               </div>
 
               {/* Right Column: Large Circular Profile Photo */}
               <div className="flex flex-col items-center lg:col-span-5 lg:items-end">
-                <div className="group relative flex flex-col items-center">
+                <Reveal animateOnMount delay={200}>
+                  <div className="group relative flex flex-col items-center">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -inset-4 rounded-full bg-zinc-500/10 blur-2xl transition-opacity duration-500 group-hover:bg-zinc-400/15"
@@ -513,7 +521,8 @@ export default function App() {
                       <span>{CONFIG.githubUsername}</span>
                     </a>
                   </div>
-                </div>
+                  </div>
+                </Reveal>
               </div>
             </div>
           </div>
@@ -526,73 +535,76 @@ export default function App() {
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="max-w-2xl">
-              <h2 className="text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
-                Studi Kasus &amp; Project Saya
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-                Beberapa Project yang pernah saya kerjakan.
-              </p>
+              <Reveal>
+                <h2 className="text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
+                  Studi Kasus &amp; Project Saya
+                </h2>
+              </Reveal>
+              <Reveal delay={100}>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+                  Beberapa Project yang pernah saya kerjakan.
+                </p>
+              </Reveal>
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-              {PROJECTS.map((project) => (
-                <article
-                  key={project.id}
-                  className="flex flex-col justify-between rounded-xl border border-zinc-800 bg-zinc-900/60 p-5 backdrop-blur-md transition-colors hover:border-zinc-600"
-                >
-                  <div>
-                    <ProjectMockup id={project.id} />
+              {PROJECTS.map((project, index) => (
+                <Reveal key={project.id} delay={index * 100} className="h-full">
+                  <article className="flex h-full flex-col justify-between rounded-xl border border-zinc-800 bg-zinc-900/60 p-5 backdrop-blur-md transition-colors hover:border-zinc-600">
+                    <div>
+                      <ProjectMockup id={project.id} />
 
-                    <div className="mt-5">
-                      <span className="inline-block rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1 font-mono text-[11px] text-zinc-400">
-                        {project.tag}
-                      </span>
-
-                      <h3 className="mt-3 text-lg font-semibold tracking-tight text-zinc-50">
-                        {project.title}
-                      </h3>
-
-                      <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                        {project.summary}
-                      </p>
-
-                      <ul className="mt-4 space-y-2 border-t border-zinc-800/80 pt-4">
-                        {project.highlights.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2 text-xs text-zinc-300"
-                          >
-                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-500" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="mt-6">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tech.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded border border-zinc-800 bg-zinc-950/80 px-2 py-0.5 font-mono text-[11px] text-zinc-500"
-                        >
-                          {tech}
+                      <div className="mt-5">
+                        <span className="inline-block rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1 font-mono text-[11px] text-zinc-400">
+                          {project.tag}
                         </span>
-                      ))}
+
+                        <h3 className="mt-3 text-lg font-semibold tracking-tight text-zinc-50">
+                          {project.title}
+                        </h3>
+
+                        <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                          {project.summary}
+                        </p>
+
+                        <ul className="mt-4 space-y-2 border-t border-zinc-800/80 pt-4">
+                          {project.highlights.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-2 text-xs text-zinc-300"
+                            >
+                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      onMouseMove={handleSpotlightMove}
-                      className="btn-interactive btn-spotlight group mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-xs font-medium text-zinc-100 hover:border-zinc-500 hover:bg-zinc-900"
-                    >
-                      <span>Detail Studi Kasus</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </button>
-                  </div>
-                </article>
+                    <div className="mt-6">
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.tech.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded border border-zinc-800 bg-zinc-950/80 px-2 py-0.5 font-mono text-[11px] text-zinc-500"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        onMouseMove={handleSpotlightMove}
+                        className="btn-interactive btn-spotlight group mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-xs font-medium text-zinc-100 hover:border-zinc-500 hover:bg-zinc-900"
+                      >
+                        <span>Detail Studi Kasus</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </button>
+                    </div>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -604,26 +616,27 @@ export default function App() {
           className="scroll-mt-20 border-b border-zinc-800/80 py-20 sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 className="text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
-              Alur Pengerjaan
-            </h2>
+            <Reveal>
+              <h2 className="text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
+                Alur Pengerjaan
+              </h2>
+            </Reveal>
 
             <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {WORKFLOW_STEPS.map((step) => (
-                <div
-                  key={step.number}
-                  className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-5 backdrop-blur-md transition-colors hover:border-zinc-600"
-                >
-                  <span className="font-mono text-xs font-medium text-zinc-500">
-                    {step.number}
-                  </span>
-                  <h3 className="mt-3 text-base font-semibold text-zinc-50">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                    {step.description}
-                  </p>
-                </div>
+              {WORKFLOW_STEPS.map((step, index) => (
+                <Reveal key={step.number} delay={index * 100} className="h-full">
+                  <div className="h-full rounded-xl border border-zinc-800 bg-zinc-900/60 p-5 backdrop-blur-md transition-colors hover:border-zinc-600">
+                    <span className="font-mono text-xs font-medium text-zinc-500">
+                      {step.number}
+                    </span>
+                    <h3 className="mt-3 text-base font-semibold text-zinc-50">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                      {step.description}
+                    </p>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -632,39 +645,40 @@ export default function App() {
         {/* Section E: Pertanyaan Umum (FAQ Accordion) */}
         <section className="border-b border-zinc-800/80 py-20 sm:py-24">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
-            <h2 className="text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
-              Pertanyaan Umum
-            </h2>
+            <Reveal>
+              <h2 className="text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
+                Pertanyaan Umum
+              </h2>
+            </Reveal>
 
             <div className="mt-8 space-y-3">
               {FAQ_ITEMS.map((item, index) => {
                 const isOpen = openFaqIndex === index;
                 return (
-                  <div
-                    key={item.question}
-                    className="rounded-xl border border-zinc-800 bg-zinc-900/60 backdrop-blur-md transition-colors hover:border-zinc-600"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => toggleFaq(index)}
-                      aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
-                    >
-                      <span className="text-sm font-medium text-zinc-100 sm:text-base">
-                        {item.question}
-                      </span>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
-                          }`}
-                      />
-                    </button>
+                  <Reveal key={item.question} delay={index * 100}>
+                    <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 backdrop-blur-md transition-colors hover:border-zinc-600">
+                      <button
+                        type="button"
+                        onClick={() => toggleFaq(index)}
+                        aria-expanded={isOpen}
+                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                      >
+                        <span className="text-sm font-medium text-zinc-100 sm:text-base">
+                          {item.question}
+                        </span>
+                        <ChevronDown
+                          className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+                            }`}
+                        />
+                      </button>
 
-                    {isOpen && (
-                      <div className="border-t border-zinc-800/80 px-5 py-4 text-sm leading-relaxed text-zinc-400">
-                        {item.answer}
-                      </div>
-                    )}
-                  </div>
+                      {isOpen && (
+                        <div className="border-t border-zinc-800/80 px-5 py-4 text-sm leading-relaxed text-zinc-400">
+                          {item.answer}
+                        </div>
+                      )}
+                    </div>
+                  </Reveal>
                 );
               })}
             </div>
