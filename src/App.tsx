@@ -160,7 +160,7 @@ const TECH_STACK = [
 ];
 
 const NAV_LINKS = [
-  { label: 'Home | About', href: '#home' },
+  { label: 'Home', href: '#home' },
   { label: 'Portofolio', href: '#portofolio' },
   { label: 'Workflow', href: '#alur-kerja' },
 ];
@@ -340,13 +340,13 @@ export default function App() {
           <div className="flex items-center gap-2">
             <a
               href={createWhatsAppLink(
-                'Halo Hamid, saya tertarik konsultasi pembuatan website untuk bisnis saya.'
+                'Halo Hamid, saya tertarik dengan pembuatan website untuk bisnis saya.'
               )}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-interactive btn-primary-glow group inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-medium text-zinc-950 hover:bg-zinc-200 sm:text-sm"
             >
-              <span>Konsultasi</span>
+              <span>Wasup</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
@@ -420,23 +420,11 @@ export default function App() {
                 {/* CTA Buttons */}
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                   <a
-                    href={createWhatsAppLink(
-                      'Halo Hamid, saya tertarik konsultasi pembuatan website untuk bisnis saya.'
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-interactive btn-primary-glow group inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-medium text-zinc-950 hover:bg-zinc-200"
-                  >
-                    <MessageCircle className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
-                    <span>Konsultasi Gratis via WhatsApp</span>
-                  </a>
-
-                  <a
                     href="#portofolio"
                     onMouseMove={handleSpotlightMove}
                     className="btn-interactive btn-spotlight group inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm font-medium text-zinc-100 hover:border-zinc-500"
                   >
-                    <span>Lihat Studi Kasus</span>
+                    <span>Lihat Project Saya</span>
                     <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-100" />
                   </a>
                 </div>
